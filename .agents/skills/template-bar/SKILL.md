@@ -8,14 +8,25 @@ description: Author, review, or audit starter templates in this repository again
 Every starter template in this repository — regardless of language or stack — must meet this bar
 and enforce as much of it mechanically as its ecosystem allows.
 
-## Core principle: domain code only (Not-Invented-Here)
+## Core principle (dependent on template scope)
 
-Write domain code only. Never invent custom parsers, validators, state managers, form helpers,
-date utilities, or mini-frameworks when the template's installed stack already provides them.
-Ad-hoc abstractions carry hidden second-order effects (timezone bugs, split contracts, bundle bloat)
-and drift from the stack's guarantees.
+Every template enforces discipline on *what* deserves custom code so agents never invent accidental
+plumbing just to appease a task:
 
-## Required mechanical gates (enforce in the template's single verify command)
+- **User software** (web apps, APIs, CLIs, business-domain templates): **anti-NIH — write domain
+  code only.** Never invent custom parsers, validators, state managers, form helpers, date
+  utilities, or mini-frameworks when the template's installed stack already provides them. Ad-hoc
+  abstractions carry hidden second-order effects (timezone bugs, split contracts, bundle bloat) and
+  drift from the stack's guarantees.
+- **Developer software** (parsers, languages, compilers, formal verifiers, model checkers, core
+  libraries): **first-principles mental model & scientific method.** When custom machinery *is* the
+  domain, do not patch together ad-hoc heuristics or copy-paste wrappers. Define the minimal mental
+  model and invariants from first principles, state falsifiable hypotheses (correctness, complexity,
+  failure modes), and validate them with formal checks, mutation tests, or empirical benchmarks
+  before keeping the design. Keep peripheral plumbing (CLI parsing, test runners, build/lint
+  tooling) off-the-shelf.
+
+## Required mechanical gates (composable checks + pre-commit)
 
 Every template must enforce these via linter, type-checker, compiler, dead-code analyzer, and
 tests rather than prose — and prove each gate fails on a known-bad change:
