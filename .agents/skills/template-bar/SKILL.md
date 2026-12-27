@@ -58,6 +58,9 @@ tests rather than prose — and prove each gate fails on a known-bad change:
 
 - Keep each template's `AGENTS.md` minimal, harness-neutral (no harness-specific filenames or skill
   pointers), and focused on orientation + non-obvious stack boundaries.
+- Structure verification in levels scaled to change risk: **L1** static/dead-code analysis, **L2**
+  unit/contract/migration checks (pre-commit bar), **L3** empirical E2E against isolated state, and
+  **L4** chaos/fault-injection, adversarial/invariant checks, and mutation proofs (`prove-gates`).
 - Never weaken a linter, type-checker, compiler config, or test to pass a gate.
 - After updating a template submodule pointer, run `bench/check-pins.sh` so benchmark Dockerfiles
   match the pinned commit.
